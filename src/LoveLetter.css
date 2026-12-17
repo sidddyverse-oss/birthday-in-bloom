@@ -370,6 +370,11 @@ body:has(main.munna) {
     perspective: 10px;
 }
 
+.envelope.active .envelope-flap-label {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
 .envelope.active .envelope-flap::before {
     box-shadow: inset 0 0 30px -5px var(--envelope-shadow);
 }
@@ -378,31 +383,119 @@ body:has(main.munna) {
     display: none;
 }
 
+/* Top bar navigation on /love-letter */
+.love-top-bar {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    right: 12px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.love-nav-pill {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 248, 240, 0.92);
+    color: #3b1c1c;
+    border: 1.5px solid #3b1c1c;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+    font-family: "Sriracha", cursive;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+/* Bottom controls for mobile & keyboard note browsing */
+.love-controls {
+    position: fixed;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(40, 6, 10, 0.78);
+    border: 1px solid rgba(255, 235, 215, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+.love-ctrl-btn {
+    min-height: 44px;
+    padding: 0.35rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 235, 215, 0.4);
+    background: AntiqueWhite;
+    color: #5c0a0a;
+    font-family: "Sriracha", cursive;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+.love-ctrl-count {
+    color: AntiqueWhite;
+    font-family: "Sriracha", cursive;
+    font-size: 0.88rem;
+    min-width: 44px;
+    text-align: center;
+}
+
 .letter {
-    left: 430px;
-    top: 140px;
     box-sizing: border-box;
     font-family: var(--letter-font);
-    font-size: 1rem;
-    line-height: 1.1;
+    font-size: 1.02rem;
+    line-height: 1.5;
     background-color: var(--letter-bg);
     color: var(--letter-text);
-    width: var(--letter-x);
-    height: var(--letter-y);
+    width: min(330px, calc(100vw - 28px));
+    max-height: min(320px, 52dvh);
+    min-height: 200px;
     user-select: none;
-    box-shadow: inset 0 0 20px -5px var(--letter-shadow);
-    padding: 3rem 1rem 1rem;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38), inset 0 0 20px -5px var(--letter-shadow);
+    border-radius: 8px;
+    padding: 2.75rem 1.25rem 1.25rem;
     margin: 0;
     cursor: grab;
-    position: absolute;
-    top: 1rem;
-    overflow: auto;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -52%);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     text-align: center;
     border: 0;
-    /* Let the finger move the note instead of scrolling/panning the page. */
-    touch-action: none;
+    touch-action: pan-y;
     -webkit-touch-callout: none;
     will-change: left, top;
+    z-index: 20;
+}
+
+.letter.is-stacked-note {
+    opacity: 0.88;
+    pointer-events: auto;
+    visibility: visible;
+    transform: translate(calc(-50% + var(--scatter-x)), calc(-52% + var(--scatter-y))) rotate(var(--scatter-rotate));
+}
+
+.letter.is-active-note {
+    transform: translate(calc(-50% + var(--scatter-x)), calc(-52% + var(--scatter-y))) rotate(0deg);
+    box-shadow: 0 20px 46px rgba(0, 0, 0, 0.46), inset 0 0 20px -5px var(--letter-shadow);
+}
+
+.envelope:not(.active) ~ .letters .letter {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .letter:active {
@@ -417,66 +510,89 @@ body:has(main.munna) {
 }
 
 .letter cite {
-    font-size: 1.25rem;
-    color: var(--letter-text);
-    margin-top: 1rem;
+    font-size: 1.12rem;
+    font-style: normal;
+    color: #6b2222;
+    margin-top: 0.85rem;
 }
 
 .letter cite::before {
     content: none;
 }
 
-.letter:nth-child(even) {
-    transform: skew(-2deg) translateY(-4px);
-}
-
-.letter:nth-child(odd) {
-    transform: skew(2deg) translateY(4px);
-}
-
 @media (min-width: 650px) {
     .letter {
-        font-size: 1.3rem;
+        width: min(460px, calc(100vw - 64px));
+        max-height: min(360px, 58dvh);
+        font-size: 1.25rem;
+        line-height: 1.55;
+        padding: 3rem 1.75rem 1.5rem;
     }
 }
 
 .closeLetter {
-    font-size: 0 !important;
     position: absolute;
-    top: 1rem;
-    left: 50%;
-    transform: translateX(-50%);
-    background: none;
-    box-shadow: none;
-    padding: 0;
-    border: 0;
-}
-
-.closeLetter::before {
-    content: "˚ʚ❤︎ɞ˚";
-    font-size: 1.5rem !important;
-    font-family: var(--letter-font);
+    top: 8px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(139, 0, 0, 0.08);
     color: var(--letter-button-text);
-    text-align: center;
+    font-family: system-ui, sans-serif;
+    font-size: 1.35rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    border: 1px solid rgba(139, 0, 0, 0.22);
 }
 
 .closeLetter:hover,
-.closeLetter:active,
-.closeLetter:focus {
-    background-color: transparent;
-    color: var(--letter-text);
-    transform: translateX(-50%);
-    padding: 0;
-    margin: 0;
-}
-
-.closeLetter:hover::before,
-.closeLetter:active::before,
-.closeLetter:focus::before {
-    content: "xXx";
+.closeLetter:focus-visible {
+    background-color: rgba(139, 0, 0, 0.16);
 }
 
 @media screen and (max-width: 658px) {
+    main.munna {
+        height: 100dvh;
+        min-height: 100svh;
+        padding-top: env(safe-area-inset-top);
+    }
+
+    .love-top-bar {
+        top: max(8px, env(safe-area-inset-top));
+        left: max(10px, env(safe-area-inset-left));
+        right: max(10px, env(safe-area-inset-right));
+    }
+
+    .love-nav-pill {
+        min-height: 44px;
+        padding-inline: 0.85rem;
+        font-size: 0.86rem;
+    }
+
+    .love-controls {
+        bottom: max(10px, env(safe-area-inset-bottom));
+        gap: 0.45rem;
+        padding: 0.35rem 0.5rem;
+    }
+
+    .love-ctrl-btn {
+        min-width: 48px;
+        padding-inline: 0.75rem;
+    }
+
+    .letter {
+        width: min(330px, calc(100vw - 32px));
+        max-height: min(320px, 48dvh);
+        min-height: min(200px, 32dvh);
+        padding: 2.6rem 1rem 1rem;
+        font-size: clamp(0.92rem, 4vw, 1.02rem);
+    }
+
     .envelope::before {
         content: "˚ʚ❤︎ɞ˚";
         font-size: 50px;

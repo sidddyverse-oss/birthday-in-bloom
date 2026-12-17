@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { GiCrossMark } from 'react-icons/gi'
 import { bigLetter, person } from '../data/siteData'
 
@@ -33,7 +34,7 @@ const BookCanvas = ({ active, setActive }) => {
     }
   }, [active, close])
 
-  return (
+  return createPortal(
     <div
       className={`boxMail ${active ? 'hidden opacity-0 pointer-events-none' : 'opacity-100 visible'}`}
       role="dialog"
@@ -102,7 +103,7 @@ const BookCanvas = ({ active, setActive }) => {
 
           <span className="notebook-tape" aria-hidden="true" />
           <span className="notebook-label" aria-hidden="true">
-            MADE WITH LOVE ♥
+            HAPPY BIRTHDAY ✨
           </span>
 
           <svg className="deco-shape top-right-star" viewBox="0 0 100 100" aria-hidden="true">
@@ -166,7 +167,8 @@ const BookCanvas = ({ active, setActive }) => {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 

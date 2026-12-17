@@ -5,6 +5,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 1rem;
 }
 
 .scrapbook {
@@ -449,6 +450,11 @@ html {
     height: 100%;
     padding: 6px;
     object-fit: cover;
+    object-position: center 55%;
+}
+
+.memory-photo img.memory-photo__img--contain {
+    object-fit: contain;
 }
 
 .memory-card figcaption {
@@ -828,6 +834,17 @@ html {
     overflow: visible;
 }
 
+.wish-jar__drawn-slip {
+    opacity: 0;
+    transform: translateY(42px) rotate(4deg);
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.wish-jar__drawn-slip.is-drawing {
+    animation: wishSlipRise 720ms cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
 .wish-jar__heart {
     transform-box: fill-box;
     transform-origin: center;
@@ -870,14 +887,28 @@ html {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 118px;
+    width: 100%;
+    min-height: 124px;
     margin: 0;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(145deg, #fffdf8, #fff7e9);
+    border: 1px dashed #d9b36c;
+    border-radius: 5px;
+    box-shadow: 0 5px 12px rgba(90, 55, 45, 0.1);
     font-family: "Dancing Script", cursive;
     font-size: clamp(1.35rem, 3vw, 1.7rem);
     line-height: 1.38;
     text-align: center;
     color: #5a342f;
-    animation: wishSlipPop 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    transform-origin: top center;
+    animation: wishSlipUnfold 620ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    cursor: grab;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.wish-slip:active {
+    cursor: grabbing;
 }
 
 .wish-slip__quote {
@@ -889,14 +920,51 @@ html {
 }
 
 .wish-slip--empty {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
     font-family: "Sriracha", cursive;
     font-size: 1rem;
     line-height: 1.6;
     color: var(--ink-soft);
     animation: none;
+    cursor: default;
+}
+
+.wish-finale {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    color: #fffaf0;
+    text-align: center;
+    background: linear-gradient(145deg, #a3141f, var(--wine));
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(90, 20, 30, 0.2);
+    animation: wishSlipUnfold 650ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.wish-finale > span {
+    color: #f6d895;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.wish-finale p {
+    margin: 0.5rem 0;
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(1.35rem, 3.4vw, 1.75rem);
+    line-height: 1.35;
+}
+
+.wish-finale small {
+    color: #f8ddbe;
+    font-family: "Dancing Script", cursive;
+    font-size: 1.15rem;
 }
 
 .wish-button {
+    min-height: 48px;
     padding: 0.78rem 1.55rem 0.72rem;
     border: 0;
     border-radius: 999px;
@@ -926,7 +994,7 @@ html {
 }
 
 .wish-count {
-    font-size: 0.62rem;
+    font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -987,9 +1055,25 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .wish-jar,
+  .wish-jar.is-shaking {
+    animation: none;
+  }
+
   .wish-jar__heart,
   .wish-jar__sparkle,
   .wish-jar__glow {
+    animation: none;
+  }
+
+  .wish-jar__drawn-slip.is-drawing {
+    animation: none;
+    opacity: 1;
+    transform: translateY(-8px) rotate(-3deg) scale(1);
+  }
+
+  .wish-slip,
+  .wish-finale {
     animation: none;
   }
 }
@@ -1093,7 +1177,8 @@ html {
     transition-delay: var(--delay, 0ms);
 }
 
-.scrapbook [data-reveal].is-visible {
+.scrapbook [data-reveal].is-visible,
+.scrapbook [data-reveal][data-revealed="true"] {
     opacity: 1;
     transform: translateY(0);
 }
@@ -1162,15 +1247,31 @@ html {
     }
 }
 
-@keyframes wishSlipPop {
+@keyframes wishSlipUnfold {
     0% {
         opacity: 0;
-        transform: translateY(14px) rotate(-2deg) scale(0.96);
+        transform: perspective(600px) rotateX(-18deg) translateY(14px) scale(0.96);
     }
 
     100% {
         opacity: 1;
-        transform: translateY(0) rotate(0) scale(1);
+        transform: perspective(600px) rotateX(0) translateY(0) scale(1);
+    }
+}
+
+@keyframes wishSlipRise {
+    0% {
+        opacity: 0;
+        transform: translateY(48px) rotate(5deg) scale(0.82);
+    }
+
+    55% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(-8px) rotate(-3deg) scale(1);
     }
 }
 
@@ -1182,16 +1283,21 @@ html {
     .scrapbook-hero {
         grid-template-columns: 1fr;
         min-height: 0;
-        padding-top: 1rem;
+        padding-top: 0.75rem;
+        padding-bottom: 1.5rem;
     }
 
     .scrapbook-hero__copy {
         max-width: 640px;
     }
 
+    .scrapbook-title__underline {
+        max-width: 280px;
+    }
+
     .scrapbook-hero__collage {
-        min-height: 380px;
-        max-width: 520px;
+        min-height: 340px;
+        max-width: 460px;
         width: 100%;
         margin: 0 auto;
     }
@@ -1201,7 +1307,18 @@ html {
     }
 
     .wish-jar {
-        max-width: 220px;
+        max-width: 200px;
+        margin: 0 auto;
+    }
+}
+
+@media screen and (min-width: 901px) {
+    .reason-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sticker-wall {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
@@ -1244,20 +1361,53 @@ html {
 }
 
 @media screen and (max-width: 560px) {
+    .scrapbook-section {
+        padding: 2.6rem 1rem;
+        scroll-margin-top: 0.75rem;
+    }
+
+    .scrapbook-back {
+        min-height: 44px;
+        padding: 0.55rem 1rem;
+    }
+
+    .scrapbook-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .scrapbook-nav__link {
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.88rem;
+    }
+
     .scrapbook-title em {
-        font-size: clamp(3.4rem, 18vw, 4.6rem);
+        font-size: clamp(3.1rem, 16vw, 4.4rem);
     }
 
     .scrapbook-title__underline {
-        bottom: -0.7rem;
+        bottom: -0.6rem;
+        max-width: 220px;
     }
 
     .hero-photo {
-        width: min(210px, 68%);
+        width: min(250px, 75%);
     }
 
     .hero-photo img {
-        height: 210px;
+        width: 100%;
+        height: auto;
+        max-height: min(52dvh, 390px);
+        object-fit: contain;
+        object-position: center;
+    }
+
+    .scrapbook-hero__collage {
+        min-height: clamp(360px, 60dvh, 470px);
     }
 
     .hero-tape {
@@ -1267,34 +1417,73 @@ html {
     }
 
     .hero-sticker--cat {
-        width: 78px;
+        width: 72px;
     }
 
     .hero-sticker--rose {
-        width: 66px;
+        width: 60px;
     }
 
     .hero-sticker--butterfly {
-        width: 52px;
+        width: 48px;
     }
 
     .hero-scribble {
-        font-size: 1.15rem;
+        font-size: 1.05rem;
     }
 
     .memory-grid {
         grid-template-columns: 1fr;
+        gap: 1.75rem;
     }
 
     .memory-photo {
-        height: 240px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: auto;
+        min-height: 230px;
+        overflow: visible;
+    }
+
+    .memory-photo img {
+        width: 100%;
+        height: auto;
+        max-height: min(68dvh, 560px);
+        object-fit: contain;
+        object-position: center;
     }
 
     .reason-grid {
         grid-template-columns: 1fr;
+        gap: 1rem;
     }
 
     .sticker-wall {
-        grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem;
+    }
+
+    .wish-layout {
+        gap: 0.9rem;
+    }
+
+    .wish-jar {
+        max-width: 170px;
+    }
+
+    .wish-panel {
+        gap: 0.8rem;
+        padding: 1.6rem 1rem 1.2rem;
+    }
+
+    .wish-slip {
+        min-height: 112px;
+        padding: 0.85rem;
+    }
+
+    .memory-date,
+    .wish-count {
+        font-size: 0.72rem;
     }
 }

@@ -808,43 +808,63 @@
 
 @media screen and (max-width: 658px) {
     .boxMail .boxMail-container {
-        position: absolute;
-        width: 650px;
-        height: 450px;
+        position: relative;
+        top: 0 !important;
+        transform: none !important;
+        width: min(340px, calc(100vw - 24px));
+        height: min(490px, calc(100dvh - 110px));
         display: flex;
-        margin: 0;
-        /* Explicit phone scale keeps the notebook inside the viewport. */
-        scale: min(0.52, calc((100vw - 20px) * 0.0013333333), calc((100dvh - 100px) * 0.002));
-        transform-origin: center center;
+        margin: 0 auto;
+        scale: 1;
         -webkit-perspective: 2000px;
         perspective: 2000px;
     }
 
+    .boxMail .boxMail-container .card1,
+    .boxMail .boxMail-container .card2 {
+        width: 100%;
+        height: 100%;
+        left: 0 !important;
+    }
+
+    .boxMail .boxMail-container.book-open .card1 {
+        opacity: 0;
+        pointer-events: none;
+        transform: rotateY(-120deg);
+        transition: transform 0.55s ease, opacity 0.35s ease 0.15s;
+    }
+
     .boxMail .boxMail-container:hover {
-        transform: rotate(-5deg);
-        filter: drop-shadow(0 0 10px #FF7882);
+        transform: none;
+        filter: none;
+    }
+
+    .boxMail .boxMail-container .card2 .card2-content {
+        padding: 20px 18px 16px;
     }
 
     .boxMail .boxMail-container .card2 h3 {
         font-family: 'Dancing Script', cursive;
-        font-size: 28px;
-        margin-bottom: 15px;
+        font-size: 26px;
+        margin-bottom: 10px;
     }
 
     .boxMail .boxMail-container .card2 .card2-message-text {
-        font-family: "Sriracha", "cursive";
-        padding: 10px 0;
-        font-size: 16px;
-        line-height: 1.6;
+        font-family: "Sriracha", cursive;
+        font-style: normal;
+        padding: 6px 2px;
+        font-size: 15px;
+        line-height: 1.55;
         flex-grow: 1;
         overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
         text-shadow: none;
     }
 
     .boxMail .boxMail-container .card2 .signature {
         font-size: 20px;
+        margin-top: 8px;
     }
-
 }
 
 /* --------------------------------------------------------------------------

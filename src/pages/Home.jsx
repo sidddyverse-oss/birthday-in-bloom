@@ -10,6 +10,7 @@ import smileyIcon from '../assets/smiley_icon.png'
 import BookCanvas from '../components/BookCanvas'
 import SmallLetter from '../components/SmallLetter'
 import ScrapbookTab from '../components/ScrapbookTab'
+import { TreasureHeart } from '../components/TreasureHunt'
 import { home, person, sender } from '../data/siteData'
 
 // Fixed presentation values — the whole choreography is sped up with one
@@ -25,6 +26,27 @@ const DATE_TYPING_INTERVAL_MS = 100 * HOME_SPEED
 const DECORATION_START_SECONDS = 15 * HOME_SPEED
 const HAPPY_LETTERS = ['H', 'a', 'p', 'p', 'y']
 const BIRTHDAY_LETTERS = ['B', 'i', 'r', 't', 'h', 'd', 'a', 'y']
+
+const getBirthdayCountdown = (now = new Date()) => {
+  const month = person.birthdayMonth - 1
+  const day = person.birthdayDay
+  const isBirthday = now.getMonth() === month && now.getDate() === day
+
+  if (isBirthday) return { isBirthday: true }
+
+  const nextBirthday = new Date(now.getFullYear(), month, day)
+  if (nextBirthday < now) nextBirthday.setFullYear(nextBirthday.getFullYear() + 1)
+
+  let remaining = Math.max(0, nextBirthday.getTime() - now.getTime())
+  const days = Math.floor(remaining / 86400000)
+  remaining %= 86400000
+  const hours = Math.floor(remaining / 3600000)
+  remaining %= 3600000
+  const minutes = Math.floor(remaining / 60000)
+  const seconds = Math.floor((remaining % 60000) / 1000)
+
+  return { isBirthday: false, days, hours, minutes, seconds }
+}
 
 const DateHeart = () => (
   <svg
@@ -70,6 +92,14 @@ const Home = () => {
   const [letterOpen, setLetterOpen] = useState(true)
   const [typedDate, setTypedDate] = useState('')
   const [dateComplete, setDateComplete] = useState(false)
+  const [countdown, setCountdown] = useState(getBirthdayCountdown)
+
+  useEffect(() => {
+    const updateCountdown = () => setCountdown(getBirthdayCountdown())
+    updateCountdown()
+    const intervalId = window.setInterval(updateCountdown, 1000)
+    return () => window.clearInterval(intervalId)
+  }, [])
 
   useEffect(() => {
     const characters = home.date.split('')
@@ -129,6 +159,29 @@ const Home = () => {
               {dateComplete && <DateHeart />}
             </div>
 
+            <div
+              className={`birthday-countdown${dateComplete ? ' is-visible' : ''}${countdown.isBirthday ? ' is-birthday' : ''}`}
+              role={countdown.isBirthday ? 'status' : 'timer'}
+              aria-live={countdown.isBirthday ? 'polite' : 'off'}
+              aria-label={countdown.isBirthday
+                ? `Today is ${person.shortName}'s birthday`
+                : `${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, and ${countdown.seconds} seconds until ${person.shortName}'s birthday`}
+            >
+              {countdown.isBirthday ? (
+                <span className="birthday-countdown__today">Today is your day, {person.shortName}! 🎂</span>
+              ) : (
+                <>
+                  <span className="birthday-countdown__label">Countdown to your day</span>
+                  <span className="birthday-countdown__units" aria-hidden="true">
+                    <span><strong>{String(countdown.days).padStart(2, '0')}</strong><small>days</small></span>
+                    <span><strong>{String(countdown.hours).padStart(2, '0')}</strong><small>hrs</small></span>
+                    <span><strong>{String(countdown.minutes).padStart(2, '0')}</strong><small>min</small></span>
+                    <span className="birthday-countdown__seconds"><strong>{String(countdown.seconds).padStart(2, '0')}</strong><small>sec</small></span>
+                  </span>
+                </>
+              )}
+            </div>
+
             <div className="btn flex flex-row gap-2 justify-center md:justify-start">
               <button
                 onClick={() => setLetterOpen(!letterOpen)}
@@ -165,6 +218,7 @@ const Home = () => {
                 <span>{home.greeting}</span>
                 <i className="fa-solid fa-heart" aria-hidden="true"></i>
               </div>
+              <TreasureHeart id="home" className="treasure-heart--home" />
               <div className="balloon_one">
                 <img width="100px" src={balloonOne} alt="" />
               </div>

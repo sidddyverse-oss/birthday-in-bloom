@@ -80,12 +80,12 @@ const SmallLetter = () => {
         <span className="small-rajib-envelope-body" aria-hidden="true">
           <span className="small-rajib-postmark">
             <span className="small-rajib-postmark-ring"></span>
-            <small>with love</small>
+            <small>bestie mail</small>
           </span>
 
           <span className="small-rajib-stamp">
             <img src={littleLetter.stamp} alt="" />
-            <span>LOVE</span>
+            <span>BDAY</span>
           </span>
 
           <span className="small-rajib-address">

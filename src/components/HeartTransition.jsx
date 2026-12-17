@@ -1,25 +1,30 @@
 import { useLocation } from 'react-router'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import '../HeartTransition.css'
 
 const HeartTransition = ({ children }) => {
   const location = useLocation()
-  const previousLocation = useRef(location.key)
-  const [showTransition, setShowTransition] = useState(false)
+  const [routeState, setRouteState] = useState(() => ({
+    path: location.pathname,
+    transitionPath: null,
+  }))
+
+  // Derive the transition from route changes without triggering a cascading
+  // state update inside an effect. Hash-only navigation does not change this path.
+  if (routeState.path !== location.pathname) {
+    setRouteState({ path: location.pathname, transitionPath: location.pathname })
+  }
+
+  const showTransition = routeState.transitionPath === location.pathname
 
   useEffect(() => {
-    // Skip the initial page load
-    if (previousLocation.current === location.key) return
-
-    previousLocation.current = location.key
-    setShowTransition(true)
-
+    if (!showTransition) return undefined
     const timer = setTimeout(() => {
-      setShowTransition(false)
-    }, 5000)
+      setRouteState((current) => ({ ...current, transitionPath: null }))
+    }, 1800)
 
     return () => clearTimeout(timer)
-  }, [location.key])
+  }, [location.pathname, showTransition])
 
   return (
     <>

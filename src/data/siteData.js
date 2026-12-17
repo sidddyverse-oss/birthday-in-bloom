@@ -19,27 +19,26 @@
  * ============================================================================
  */
 
-import portrait from '../assets/orihime.jpg';
+import portrait from '../assets/khushi.jpg';
 import stamp from '../assets/love.png';
-import heartLetter from '../assets/heart_letter.png';
-import mewmew from '../assets/mewmew.gif';
 
 /* ---------------------------------------------------------------------------
  * 1. The people
  * ------------------------------------------------------------------------ */
 
 export const person = {
-  name: 'Trisha',
-  shortName: 'Trish',
-  age: 18,
-  birthday: '19 November',
+  name: 'Khushi',
+  shortName: 'Khushi',
+  birthday: '18 December',
+  birthdayMonth: 12,
+  birthdayDay: 18,
   photo: portrait,
-  photoAlt: 'A portrait of Trisha',
+  photoAlt: 'A portrait of Khushi',
 };
 
 export const sender = {
-  name: 'Rexon',
-  signature: 'Your Best Friend, Rexon',
+  name: 'Siddharth',
+  signature: 'Your Best Friend, Siddharth',
 };
 
 /* ---------------------------------------------------------------------------
@@ -47,16 +46,16 @@ export const sender = {
  * ------------------------------------------------------------------------ */
 
 export const littleLetter = {
-  from: 'Rajib',
-  date: '19 · 11 · 2026',
-  greeting: `My dearest ${person.name},`,
+  from: 'Siddharth',
+  date: '18 · 12 · 2026',
+  greeting: `Hey ${person.name},`,
   paragraphs: [
-    'Happy 18th birthday! I hope this little letter finds you smiling in that way that makes every room feel warmer.',
-    'Thank you for being the softest, bravest, most ridiculous part of my days. You turn ordinary moments into stories I want to keep forever.',
-    'May this year be gentle with your heart, loud with your laughter, and full of every little thing you quietly wish for.',
+    'Happy birthday! I hope this little note finds you smiling in that way that makes every room feel brighter.',
+    'Thank you for being the kindest, funniest, most dependable best friend anyone could ask for. You turn ordinary days into stories worth keeping.',
+    'May this year bring you good health, loud laughter, big wins, and every little thing you have been wishing for.',
   ],
-  closing: 'Always in your corner,',
-  signature: 'Rajib',
+  closing: 'Always cheering for you,',
+  signature: 'Siddharth',
   stamp,
 };
 
@@ -67,13 +66,13 @@ export const littleLetter = {
 export const bigLetter = {
   coverTo: `Dear ${person.name}`,
   coverTitle: 'Happy Birthday!',
-  coverSubtitle: 'A purr-fect message just for you... 💌',
-  heading: 'To You!',
+  coverSubtitle: 'A birthday note for my best friend... 💌',
+  heading: 'To My Best Friend!',
   paragraphs: [
-    `Happy Birthday, ${person.name} ❤️`,
-    'From the moment we met, something in my life shifted — like the universe quietly guiding me toward someone meant for me. You brought warmth into the parts of me I didn’t even know were cold, and you expanded my days with a dimension I can only call my own.',
-    'On your birthday, I just want you to know this: I want you with me in every chapter, every storm, every sunshine, every tomorrow. No matter what comes, I’ll be on your side — always. I’ll choose you, protect you, stand with you, and love you in ways that remind you you’re never alone.',
-    'You’re not just another year older today… you’re the reason my life feels softer, brighter, and endlessly worth living. Happy Birthday.',
+    `Happy Birthday, ${person.name}! 🎉`,
+    'From the day we became friends, you have been one of the best things to happen to my days. You bring warmth, honesty, and the best kind of energy into every conversation, and life is genuinely better with a friend like you around.',
+    'On your birthday, I just want you to know how grateful I am for our friendship. Through every busy week, every laugh, and every new chapter ahead, I will always be in your corner — cheering you on, having your back, and reminding you how capable you are.',
+    'Here’s to another year of inside jokes, great memories, and watching you achieve everything you set your mind to. Happy Birthday, bestie!',
   ],
   signature: sender.signature,
 };
@@ -83,14 +82,11 @@ export const bigLetter = {
  * ------------------------------------------------------------------------ */
 
 export const loveNotes = [
-  'Wish you the happiest birthday',
-  'One picture from you can change my whole day, my whole mood, my whole heartbeat.',
-  'Even through screens and pixels, your laugh reaches me like sunlight through a window — warm, real, and impossible to forget.',
-  'Every notification from you feels like a heartbeat whispering, I’m here, and I love you.',
-  'Our messages might travel through wires, but every word you send lands straight in my heart.',
-  'Ever since we met, my heart knew where it wanted to stay — with you, in every soft moment, every smile, every quiet piece of forever.',
-  'You turned an ordinary day into a memory my heart refuses to forget. Since then, every moment with you has felt softer, brighter, and filled with a kind of peace only you bring.',
-  'Since our first conversation, you’ve been the quiet spark that changed my world, turning ordinary days into moments that feel beautifully meant to be.',
+  `Happy birthday, ${person.name}! I hope your year is full of laughter and everything you love.`,
+  '“Some people make the world feel warmer just by being in it. You’re one of them.”',
+  'Thank you for always listening, cheering me on, and keeping it real.',
+  '“The best memories are made of little moments, big laughs, and people who feel like home.”',
+  'Here’s to more laughs, little adventures, and memories together!',
 ];
 
 /* ---------------------------------------------------------------------------
@@ -111,25 +107,33 @@ export const home = {
 
 export const memories = [
   {
+    title: 'A little daydream',
+    date: 'Bestie memories',
+    caption: 'A bright little moment, saved just for you.',
+    image: '/a-little-daydream.webp',
+    imageAlt: 'Khushi posing in her blue and green outfit',
+    imageFit: 'contain',
+  },
+  {
+    title: 'Birthday sparkle',
+    date: 'A moment to keep',
+    caption: 'All dressed up and bringing a little extra sparkle.',
+    image: '/birthday-sparkle.webp',
+    imageAlt: 'Khushi smiling in a red traditional outfit',
+    imageFit: 'contain',
+  },
+  {
     title: 'The first hello',
     date: 'Where it all began',
-    caption: 'A simple hello that quietly turned into the best part of my days.',
+    caption: 'A simple hello that turned into one of the best friendships I could ask for.',
     image: person.photo,
     imageAlt: person.photoAlt,
     imageFit: 'cover',
   },
   {
-    title: 'Late-night talks',
-    date: '2 a.m. club',
-    caption: 'Conversations that never felt long enough, even when the sun came up.',
-    image: mewmew,
-    imageAlt: 'A tiny cat holding a heart',
-    imageFit: 'contain',
-  },
-  {
-    title: 'You + me',
-    date: 'Our favourite equation',
-    caption: 'Two little cats, one very big feeling. It has always been us.',
+    title: 'Bestie energy',
+    date: 'Dynamic duo',
+    caption: 'Two goofy friends, endless jokes, and always having each other’s back.',
     image: '/stickers/cat-hugging.webp',
     imageAlt: 'Two kittens hugging',
     imageFit: 'contain',
@@ -137,74 +141,35 @@ export const memories = [
   {
     title: 'Flowers for you',
     date: 'Just because',
-    caption: 'A tiny bouquet for the girl who makes absolutely everything bloom.',
-    image: '/stickers/sticker-3.webp',
-    imageAlt: 'Pressed flower bouquet sticker',
-    imageFit: 'contain',
-  },
-  {
-    title: 'The little things',
-    date: 'Kept on purpose',
-    caption: 'Songs, screenshots, inside jokes, and moments I kept because they were ours.',
-    image: heartLetter,
-    imageAlt: 'A fabric heart with a stitched arrow',
+    caption: 'A little bouquet for the friend who always brings good vibes everywhere.',
+    image: '/flower-for-you.webp',
+    imageAlt: 'A white plumeria flower with a yellow center held in a hand',
     imageFit: 'cover',
+    imagePosition: 'center 58%',
   },
   {
     title: 'Your main-character era',
-    date: `Turning ${person.age}`,
-    caption: 'Glasses on, peace sign up, absolutely unstoppable. The world is yours.',
-    image: '/stickers/cat-glasses.webp',
-    imageAlt: 'A cat wearing glasses and a bow',
-    imageFit: 'contain',
+    date: 'Happy Birthday',
+    caption: 'Glasses on, peace sign up, absolutely unstoppable. Go crush this year!',
+    image: '/main-character-close.jpg',
+    imageAlt: 'Khushi wearing a teal and yellow traditional outfit',
+    imageFit: 'cover',
+    imagePosition: 'center top',
   },
 ];
 
 /* ---------------------------------------------------------------------------
- * 7. Scrapbook: timeline
- * ------------------------------------------------------------------------ */
-
-export const timeline = [
-  {
-    date: 'Day one',
-    title: 'The first hello',
-    text: 'One message. No idea that it would become the start of something I would want to remember forever.',
-  },
-  {
-    date: 'Soon after',
-    title: 'The first real laugh',
-    text: 'The kind of laugh that makes you forget what you were worried about. I knew I wanted more of that sound.',
-  },
-  {
-    date: 'Somewhere in between',
-    title: 'The late-night calls',
-    text: 'Sleepy voices, silly stories, and promises to talk tomorrow. Somehow, midnight became my favourite time zone.',
-  },
-  {
-    date: 'A favourite chapter',
-    title: 'The first “I love you”',
-    text: 'Three little words that made the whole world feel quieter, warmer, and a lot more like home.',
-  },
-  {
-    date: person.birthday,
-    title: `Today — your ${person.age}th birthday`,
-    text: 'And here we are: celebrating you, the person who made all of these little moments add up to something beautiful.',
-    highlight: true,
-  },
-];
-
-/* ---------------------------------------------------------------------------
- * 8. Scrapbook: reasons + wish jar
+ * 7. Scrapbook: reasons + wish jar
  * ------------------------------------------------------------------------ */
 
 export const reasons = [
   {
     front: 'Your smile',
-    back: 'It arrives before you even say a word — and somehow fixes the whole day.',
+    back: 'It shows up before you even say a word — and instantly lifts the mood.',
   },
   {
     front: 'Your laugh',
-    back: 'Loud, ridiculous, contagious. My favourite sound in any room.',
+    back: 'Loud, ridiculous, and completely contagious. Guaranteed to make everyone else laugh too.',
   },
   {
     front: 'Your kindness',
@@ -212,26 +177,26 @@ export const reasons = [
   },
   {
     front: 'Your strength',
-    back: 'You keep going, keep growing, keep becoming — and you make it look beautiful.',
+    back: 'You keep going, keep growing, and handle challenges with so much grace.',
   },
   {
-    front: 'Your presence',
-    back: 'Everything feels calmer, softer, and a little more like home when you are around.',
+    front: 'Your vibe',
+    back: 'Hanging out or talking with you is always easy, fun, and drama-free.',
   },
   {
     front: 'Your dreams',
-    back: 'The way you light up when you talk about them is proof that the future is lucky to have you.',
+    back: 'The way you light up when you talk about your goals is proof that big things are ahead for you.',
   },
 ];
 
 export const wishes = [
   'A year full of soft mornings, good coffee, and zero skipped desserts.',
   'The courage to chase the things that make your eyes light up.',
-  'People who love you loudly, exactly as you are.',
+  'People who cheer for you loudly and appreciate you just as you are.',
   'A hundred tiny moments that make you feel ridiculously lucky.',
   'Every door you knock on opening into something better than you imagined.',
-  'A life that feels as beautiful as the way you make other people feel.',
-  'More laughter than your ribs can handle, and someone always there to catch you.',
+  'A life that feels as wonderful as the positive energy you bring to others.',
+  'More laughter than your ribs can handle, and great friends always in your corner.',
   'A front-row seat to every dream you have been quietly working toward.',
 ];
 
@@ -242,6 +207,6 @@ export const wishes = [
 export const scrapbook = {
   title: 'Our Scrapbook',
   intro:
-    'Some people are made of moments. This is a handful of mine with you — the memories, the tiny milestones, the wishes, and the stickers I could not resist.',
-  footer: 'Made with love, a little bit of code, and far too many stickers.',
+    'Some friendships are made of the best moments. Here is a little collection of memories, milestones, wishes, and stickers to celebrate you.',
+  footer: 'Made by Siddharth for a great friend, with a little bit of code and far too many stickers.',
 };
